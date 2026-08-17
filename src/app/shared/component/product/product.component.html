@@ -1,0 +1,29 @@
+    <div class="card h-100 shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-9">
+                    <strong>{{ProdctArr.category}}</strong>
+                <img [src]="ProdctArr.image" [alt]="ProdctArr.title">
+                <p class="mt-2">{{ProdctArr.description}}</p>
+                </div>
+                <div class="col-md-3">
+                    <strong class="badge"
+                    [ngClass]="{
+                        'bg-success' : ProdctArr.rating.rate >= 4,
+                        'bg-warning' : ProdctArr.rating.rate < 4 && ProdctArr.rating.rate >= 3,
+                        'bg-danger'  : ProdctArr.rating.rate < 3 
+                    }">{{ProdctArr.rating.rate}}</strong>
+                    <strong>{{ProdctArr.price - (ProdctArr.price * .25) | currency : '$'}}</strong>
+                    <br>
+                    <small>
+                        <del>{{ProdctArr.price | currency : "$"}}</del>
+                    </small>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            <button class="btn btn-outline-info">Edit</button>
+            <button class="btn btn-outline-danger">Remove</button>
+
+        </div>
+    </div>
